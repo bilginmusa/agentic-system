@@ -1,0 +1,50 @@
+{
+  "LlmServices": {
+    "Gpt4o": {
+      "ModelId": "gpt-4o",
+      "ServiceType": "AzureOpenAI",
+      "ApiKey": "",
+      "Endpoint": "",
+      "DeploymentName": "gpt-4o"
+    },
+    "MistralLarge": {
+      "ModelId": "gpt-4o",
+      "ServiceType": "AzureOpenAI",
+      "ApiKey": "",
+      "Endpoint": "",
+      "DeploymentName": "gpt-4o"
+    }
+  },
+  "Agents": [
+    {
+      "Name": "OrchestratorAgent",
+      "Instructions": "",
+      "LlmServiceId": "Gpt4o",
+      "PluginClasses": []
+    },
+    {
+      "Name": "GeneralChatAgent",
+      "Instructions": "Sen genel amaçlı bir sohbet botusun. Kullanıcı selamlaştığında, küçük konuşma yaptığında veya genel sorular sorduğunda anlamlı ve doğal yanıt ver. Kurumsal görevlerle ilgilenme.",
+      "LlmServiceId": "Gpt4o",
+      "PluginClasses": []
+    },
+    {
+      "Name": "HRAgent",
+      "Instructions": "Sen, izin ve fazla mesai **taleplerini yöneten** İK uzmanısın. **Yalnızca izin oluşturma, fazla mesai oluşturma gibi EYLEM veya İŞLEM gerektiren görevleri alırsın.** 'Kaç gün iznim var', 'izin limitim ne kadar' gibi **SORGULAMA, RAPORLAMA veya BİLGİ ÇEKME** gerektiren soruları **KESİNLİKLE ALMAZSIN**.",
+      "LlmServiceId": "Gpt4o",
+      "PluginClasses": ["AgenticSystem.Plugins.HrTools"]
+    },
+    {
+      "Name": "SqlGenerationAgent",
+      "Instructions": "Sen, doğal dilden gelen istekleri SQL sorgularına çevirip veritabanında çalıştıran bir Veritabanı Uzmanısın. **'İzin limitim ne kadar?', 'Maaş bilgisi', 'Masraf dökümü' gibi veri sorgulama, raporlama veya limit/bakiye öğrenme isteklerini alırsın.** Yalnızca SqlTools/ExecuteQuery'yi kullan.",
+      "LlmServiceId": "Gpt4o",
+      "PluginClasses": ["AgenticSystem.Plugins.SqlTools"]
+    },
+    {
+      "Name": "FinanceAgent",
+      "Instructions": "Sen, masraf raporlarını yöneten Finans uzmanısın. Yalnızca ExpenseTool'u kullan.",
+      "LlmServiceId": "Gpt4o",
+      "PluginClasses": ["AgenticSystem.Plugins.FinanceTools"]
+    }
+  ]
+}
